@@ -7,4 +7,4 @@ services:
       - 5173:5173
     volumes: 
       - .:/app
-      - /app/node_modules
+      - /app/node_modules # d'après mes discussions avec l'IA, il créer cette exception: le node_modules de l'ordi ne sera pas recopié dans l'app, pas de casse.
