@@ -1,6 +1,0 @@
-services:
-  front:
-    container_name: recettesfront
-    build: .
-    ports:
-      - 5173:5173
