@@ -1,0 +1,26 @@
+name: continuous integration
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: installation node
+        uses: actions/setup-node@v6
+      - name: installation dependances
+        run: npm ci
+      - name: lancement des tests
+        run: npm run test:run
+  create_pr:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: lancement pull request
+        run: gh pr create --base main --head ${{github.ref_name}} --title "pull request" --body "test réussis"
+        env:
+          GH_TOKEN: ${{ secrets.SECRET_DEVELOP }}
