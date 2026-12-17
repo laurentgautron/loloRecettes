@@ -1,0 +1,6 @@
+services:
+  front:
+    container_name: recettesconteneur
+    build: .
+    ports:
+      - 5173:5173
