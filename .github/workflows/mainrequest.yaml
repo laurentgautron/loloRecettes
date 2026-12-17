@@ -23,4 +23,4 @@ jobs:
       - name: lancement pull request
         run: gh pr create --base main --head ${{github.ref_name}} --title "pull request" --body "test réussis"
         env:
-          GH_TOKEN: ${{ secrets.SECRET_DEVELOP }}
+          GH_TOKEN: ${{ GITHUB_TOKEN }}
