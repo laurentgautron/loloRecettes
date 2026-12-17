@@ -20,6 +20,8 @@ jobs:
     needs: tests
     runs-on: ubuntu-latest
     steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
       - name: lancement pull request
         run: gh pr create --base main --head ${{github.ref_name}} --title "pull request" --body "test réussis"
         env:
